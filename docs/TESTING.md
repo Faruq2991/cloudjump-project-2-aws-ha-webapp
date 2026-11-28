@@ -4,17 +4,17 @@ Work through these tests in order after the deployment in [`infrastructure/RUNBO
 
 **Fill in the "Observed" lines as you go**, with times and what actually happened. The report's results and scaling sections are built from them, so real numbers matter more than perfect ones.
 
-Throughout, `ALB` means your load balancer DNS name, for example `nimbus-ha-alb-123456.us-east-1.elb.amazonaws.com`.
+Throughout, the load balancer address is `nimbus-ha-alb-2013925881.us-east-1.elb.amazonaws.com`. If you rebuild the stack, replace it with the new DNS name from EC2 → Load Balancers. Run these commands on **your own computer**, not on an instance.
 
 Two commands are used a lot. The first sends 20 requests and counts which instance answered each one.
 
 macOS / Linux / Git Bash:
 ```bash
-for i in $(seq 1 20); do curl -s http://ALB/health; done | sort | uniq -c
+for i in $(seq 1 20); do curl -s http://nimbus-ha-alb-2013925881.us-east-1.elb.amazonaws.com/health; done | sort | uniq -c
 ```
 Windows PowerShell:
 ```powershell
-1..20 | % { (Invoke-WebRequest -UseBasicParsing http://ALB/health).Content.Trim() } | Group-Object | Select Count,Name
+1..20 | % { (Invoke-WebRequest -UseBasicParsing http://nimbus-ha-alb-2013925881.us-east-1.elb.amazonaws.com/health).Content.Trim() } | Group-Object | Select Count,Name
 ```
 
 ---
@@ -23,7 +23,7 @@ Windows PowerShell:
 
 | # | Test | Expected | Screenshot |
 |---|---|---|---|
-| 1.1 | Open `http://ALB` | Homepage loads with the blue "Served by" bar | `14-app-instance-a.png` |
+| 1.1 | Open `http://nimbus-ha-alb-2013925881.us-east-1.elb.amazonaws.com` | Homepage loads with the blue "Served by" bar | `14-app-instance-a.png` |
 | 1.2 | Click Home, About, Services, Contact | Each link scrolls to its section | `16-app-navigation.png` (Services or Contact section) |
 | 1.3 | Shrink the browser to phone width, or use DevTools device mode | Menu turns into ☰ and the layout stacks | `17-app-mobile.png` |
 | 1.4 | Refresh several times | Instance ID and AZ change between two values | `15-app-instance-b.png` (a different instance from 1.1) |

@@ -159,6 +159,8 @@ Go to CloudWatch, then Dashboards, then Create dashboard `nimbus-ha-dashboard`. 
 - ApplicationELB → Per AppELB, per TG → `HealthyHostCount` and `UnHealthyHostCount`
 - ApplicationELB → Per AppELB → `RequestCount`, `HTTPCode_Target_5XX_Count`
 
+> CloudWatch only lists a metric after it has data. `HTTPCode_Target_5XX_Count` and `HTTPCode_ELB_5XX_Count` won't appear until an error has happened. Add `RequestCount` now, and add the 5XX metrics after failure 3 in `docs/TESTING.md`, which produces 504 errors.
+
 You'll screenshot this during testing.
 
 ---
